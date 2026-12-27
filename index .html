@@ -132,6 +132,20 @@ footer{border-top:1px solid var(--bd);padding:44px 0 22px;background:var(--bg2)}
 .st{font:.74rem var(--fm);padding:3px 11px;border-radius:999px;border:1px solid var(--bd);color:var(--fa)}.st.ok{color:var(--ac);border-color:rgba(var(--acr),.5);background:rgba(var(--acr),.1)}
 .err{color:#ff8a8a;font-size:.8rem}input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#ff8a8a}
 .hp{position:absolute;left:-9999px;height:0;opacity:0}#fs.bad{color:#ff8a8a}.btn:disabled{opacity:.6;cursor:wait}
+/* Certifications */
+#certifications .cert-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+#certifications .cert-item{display:flex;flex-direction:column;overflow:hidden;min-width:0}
+#certifications .cert-preview{position:relative;aspect-ratio:4/3;background:var(--sf2);border-bottom:1px solid var(--bd)}
+#certifications .cert-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px}
+#certifications .cert-body{display:flex;flex-direction:column;align-items:flex-start;gap:10px;flex:1;padding:18px;overflow-wrap:anywhere}
+#certifications .tag{color:var(--ac2);border-color:rgba(var(--ac2r),.4)}
+#certifications h3{font-size:1.02rem}
+#certifications .cert-body p{font-size:.88rem;color:var(--mu)}
+#certifications .btn{margin-top:auto}
+#certifications .cert-item:has(.fb) .btn{display:none}
+@media(max-width:1199px){#certifications .cert-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){#certifications .cert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#certifications .cert-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -192,21 +206,70 @@ footer{border-top:1px solid var(--bd);padding:44px 0 22px;background:var(--bg2)}
 <h2 class="title rv">Technical skills</h2><p class="sub rv">Tools and technologies I work with.</p>
 <div class="grid g-sk" id="skills-grid"></div>
 </div></section>
-
 <!-- INTERNSHIP -->
-<section id="internship" class="sec"><div class="wrap">
-<h2 class="title rv">Internship experience</h2><p class="sub rv">A virtual internship made up of five guided tasks focused on practical, portfolio-ready work.</p>
-<article class="card ih rv">
-<div class="brand">Ed<span>Vyro</span></div>
-<div><span class="status prog"><i class="fa-solid fa-spinner"></i> In Progress</span>
-<h3>Full Stack Development Intern</h3>
-<p class="org">Virtual internship &middot; 8 October 2026 &ndash; 7 November 2026 (expected completion)</p></div>
-<div id="progress"></div>
-<div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">SQLite</span><span class="tag">REST APIs</span></div>
-<div><a class="btn off sm" id="offer-link" aria-disabled="true">Offer letter not added yet</a></div>
-</article>
-<ol class="tasks" id="tasks"></ol>
-</div></section>
+<section id="internship" class="sec">
+  <div class="wrap">
+    <h2 class="title rv">Internship Experience</h2>
+    <p class="sub rv">
+      Completed a virtual internship with five practical
+      full-stack development tasks.
+    </p>
+
+    <article class="card ih rv">
+      <div class="brand">Ed<span>Vyro</span></div>
+
+      <div>
+        <span class="status">
+          <i class="fa-solid fa-circle-check"></i>
+          Internship Completed
+        </span>
+        <h3>Full Stack Development Intern</h3>
+        <p class="org">
+          Virtual Internship &middot;
+          8 October 2026 &ndash; 7 November 2026
+        </p>
+      </div>
+
+      <div>
+        <div class="pl">
+          <b>100% &middot; 5/5 tasks completed</b>
+        </div>
+        <div class="bar" role="progressbar"
+             aria-label="Tasks completed"
+             aria-valuemin="0" aria-valuemax="100"
+             aria-valuenow="100">
+          <span style="width:100%"></span>
+        </div>
+      </div>
+
+      <div class="tags">
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Express.js</span>
+        <span class="tag">SQLite</span>
+        <span class="tag">REST APIs</span>
+      </div>
+
+      <div class="act">
+        <a class="btn o sm"
+           href="documents/edvyro-offer-letter.png"
+           target="_blank" rel="noopener noreferrer">
+          View Offer Letter
+        </a>
+        <a class="btn p sm"
+           href="documents/edvyro-completion-certificate.pdf"
+           target="_blank" rel="noopener noreferrer">
+          View Completion Certificate
+        </a>
+      </div>
+    </article>
+
+    <ol class="tasks" id="tasks"></ol>
+  </div>
+</section>
+
 
 <!-- PROJECTS -->
 <section id="projects" class="sec alt"><div class="wrap">
@@ -216,9 +279,89 @@ footer{border-top:1px solid var(--bd);padding:44px 0 22px;background:var(--bg2)}
 
 <!-- CERTIFICATIONS -->
 <section id="certifications" class="sec"><div class="wrap">
-<h2 class="title rv">Certifications</h2><p class="sub rv">Courses and certificates. Add dates and verification links where marked.</p>
-<div class="grid g-c" id="certs-grid"></div>
-</div></section>
+<h2 class="title rv">Certifications</h2>
+<p class="sub rv">Courses, research and hackathon participation.</p>
+<div class="cert-grid">
+<article class="card cert-item rv">
+<div class="cert-preview"><img src="images/certificates/java-certificate.jpg" alt="Certificate: Object-Oriented Programming in Java" loading="lazy" data-icon="fa-certificate" data-file="images/certificates/java-certificate.jpg"></div>
+<div class="cert-body"><span class="tag">Programming</span><h3>Object-Oriented Programming in Java</h3><p>CodeChef</p>
+<a class="btn o sm" href="images/certificates/java-certificate.jpg" target="_blank" rel="noopener noreferrer" aria-label="View certificate: Object-Oriented Programming in Java">View Certificate</a></div>
+</article>
+<article class="card cert-item rv">
+  <div class="cert-preview">
+    <img
+      src="images/certificates/certificateinfosys_page-0001.jpg"
+      alt="Certificate: Generative AI for All"
+      loading="lazy"
+      data-icon="fa-certificate"
+      data-file="images/certificates/certificateinfosys_page-0001.jpg"
+    >
+  </div>
+
+  <div class="cert-body">
+    <span class="tag">Artificial intelligence</span>
+    <h3>Generative AI for All</h3>
+    <p>Infosys Springboard</p>
+
+    <a
+      class="btn o sm"
+      href="images/certificates/certificateinfosys_page-0001.jpg"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="View certificate: Generative AI for All"
+    >View Certificate</a>
+  </div>
+</article>
+<article class="card cert-item rv">
+<div class="cert-preview"><img src="images/certificates/wedevelopment.jpg" alt="Certificate: Web Development" loading="lazy" data-icon="fa-certificate" data-file="images/certificates/wedevelopment.jpg"></div>
+<div class="cert-body"><span class="tag">Web development</span><h3>Web Development</h3>
+<a class="btn o sm" href="images/certificates/wedevelopment.jpg" target="_blank" rel="noopener noreferrer" aria-label="View certificate: Web Development">View Certificate</a></div>
+</article>
+<article class="card cert-item rv">
+<div class="cert-preview"><img src="images/certificates/orchathon-2k26.jpg" alt="Certificate: ORCHATHON 2K26" loading="lazy" data-icon="fa-certificate" data-file="images/certificates/orchathon-2k26.jpg"></div>
+<div class="cert-body"><span class="tag">Hackathon</span><h3>ORCHATHON 2K26</h3><p>National Level Hackathon</p>
+<a class="btn o sm" href="images/certificates/orchathon-2k26.jpg" target="_blank" rel="noopener noreferrer" aria-label="View certificate: ORCHATHON 2K26">View Certificate</a></div>
+</article>
+<article class="card cert-item rv">
+<div class="cert-preview"><img src="images/certificates/hackathon.jpeg" alt="Certificate: Hackathon Certificate" loading="lazy" data-icon="fa-certificate" data-file="images/certificates/hackathon.jpeg"></div>
+<div class="cert-body"><span class="tag">Hackathon</span><h3>Hackathon Certificate</h3>
+<a class="btn o sm" href="images/certificates/hackathon.jpeg" target="_blank" rel="noopener noreferrer" aria-label="View certificate: Hackathon Certificate">View Certificate</a></div>
+</article>
+<article class="card cert-item rv">
+<div class="cert-preview"><img src="images/certificates/sih.jpeg" alt="Certificate: SIH Certificate" loading="lazy" data-icon="fa-certificate" data-file="images/certificates/sih.jpeg"></div>
+<div class="cert-body"><span class="tag">Hackathon</span><h3>SIH Certificate</h3>
+<a class="btn o sm" href="images/certificates/sih.jpeg" target="_blank" rel="noopener noreferrer" aria-label="View certificate: SIH Certificate">View Certificate</a></div>
+</article>
+<article class="card cert-item rv">
+<div class="cert-preview"><img src="images/certificates/dipex.jpeg" alt="Certificate: DIPEX" loading="lazy" data-icon="fa-certificate" data-file="images/certificates/dipex.jpeg"></div>
+<div class="cert-body"><span class="tag">Activity</span><h3>DIPEX</h3><p>Participant</p>
+<a class="btn o sm" href="images/certificates/dipex.jpeg" target="_blank" rel="noopener noreferrer" aria-label="View certificate: DIPEX">View Certificate</a></div>
+</article>
+<article class="card cert-item rv">
+<div class="cert-preview"><img src="images/certificates/paperpublis.jpeg" alt="Certificate: Paper Publication" loading="lazy" data-icon="fa-certificate" data-file="images/certificates/paperpublis.jpeg"></div>
+<div class="cert-body"><span class="tag">Research</span><h3>Paper Publication</h3>
+<a class="btn o sm" href="images/certificates/paperpublis.jpeg" target="_blank" rel="noopener noreferrer" aria-label="View certificate: Paper Publication">View Certificate</a></div>
+</article>
+<article class="card cert-item rv">
+  <div class="cert-preview">
+    <img
+      src="images/certificates/machine-learning.jpg"
+      alt="Machine Learning certificate"
+      loading="lazy"
+      data-icon="fa-certificate"
+      data-file="images/certificates/machine-learning.jpg">
+  </div>
+  <div class="cert-body">
+    <span class="tag">Machine learning</span>
+    <h3>Machine Learning</h3>
+    <a class="btn o sm"
+       href="images/certificates/machine-learning.jpg"
+       target="_blank" rel="noopener noreferrer">
+      View Certificate
+    </a>
+  </div>
+</article>
+</div></div></section>
 
 <!-- ACHIEVEMENTS -->
 <section id="achievements" class="sec alt"><div class="wrap">
@@ -336,17 +479,12 @@ const TASKS = [
  {t:"Post Your Offer Letter on LinkedIn",s:"Approved",d:"Share the EdVyro offer letter on LinkedIn so the internship start is publicly documented."},
  {t:"Responsive Internship Board",s:"Approved",d:"Build an accessible internship listing interface that works on mobile, tablet, and desktop without a framework.",repo:CONFIG.internshipBoardRepo,label:"Internship Board Repository"},
  {t:"REST API and Persistent Data",s:"Approved",d:"Create a Node.js and Express API for internship records with validation, pagination, and PostgreSQL or SQLite persistence.",repo:GH+"internship-records-api",label:"Internship Records API Repository",live:"https://bhagyashree462.github.io/internship-records-api/"},
- {t:"Secure Application Integration",s:"Not started",d:"Connect the internship frontend to the API and add a secure application form with server-side validation and tests.",obj:["Load and render API data with visible loading and failure states.","Build an application form validated on both client and server.","Protect the API with rate limits, secure headers, and parameterized queries."]},
- {t:"Production-Ready Capstone",s:"Not started",d:"Turn the previous milestones into a polished full-stack internship portal and present the engineering decisions."}
+ {t:"Secure Application Integration",s:"Approved",d:"Connect the internship frontend to the API and add a secure application form with server-side validation and tests.",obj:["Load and render API data with visible loading and failure states.","Build an application form validated on both client and server.","Protect the API with rate limits, secure headers, and parameterized queries."]},
+ {t:"Production-Ready Capstone",s:"Approved",d:"Turn the previous milestones into a polished full-stack internship portal and present the engineering decisions."}
 ];
 
 /* [icon, title, details, image file inside images/certificates/, optional verification URL] */
-const CERTS = [
- ["fa-certificate","Java Programming Certificate","Issuer: [Issuing Organization]  ·  [Completion Date]","java-certificate.jpg",""],
- ["fa-robot","Generative AI for All","Infosys Springboard  ·  [Completion Date]","generative-ai-certificate.jpg",""],
- ["fa-trophy","ORCHATHON 2K26","National Level Hackathon","orchathon-2k26.jpg",""],
-  ["fa-trophy","MERN Web development","Web Dvelopment Course","wedevelopment.jpg",""]
-];
+
 
 const REPOS = [
  ["Attendance-management-SYstem","Web-based attendance management with role-based workflows for students, staff, CCs and HODs.",["HTML5","CSS3","JavaScript"]],
@@ -392,21 +530,8 @@ function render() {
 <div class="act">${live}${gh}</div></div></article>`;
   }).join("");
 
-  $("#certs-grid").innerHTML = CERTS.map(([i, h, s, img, url]) => `<div class="card cert rv"><a class="media" href="images/certificates/${img}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(h)} image in a new tab"><img src="images/certificates/${img}" alt="${esc(h)} certificate" loading="lazy" data-icon="${i}" data-file="images/certificates/${img}"></a><div class="cb"><h3>${h}</h3><p>${s}</p>${url ? `<div class="act"><a class="btn o sm" href="${url}" target="_blank" rel="noopener noreferrer">Verify Certificate</a></div>` : ""}</div></div>`).join("");
-
   $("#repos-grid").innerHTML = REPOS.map(([n, d, t]) => `<div class="card repo rv"><h3><i class="fa-solid fa-code-branch"></i>${n}</h3><p>${d}</p><div class="tags">${tags(t)}</div><a class="btn o sm" href="${GH}${n}" target="_blank" rel="noopener noreferrer">Open Repository</a></div>`).join("");
 
-  const ol = $("#offer-link");
-  if (CONFIG.offerLetterUrl) {
-    ol.removeAttribute("aria-disabled");
-    ol.className = "btn p sm";
-    ol.href = CONFIG.offerLetterUrl;
-    ol.target = "_blank";
-    ol.rel = "noopener noreferrer";
-    ol.textContent = "View Offer Letter";
-  }
-  const ok = TASKS.filter((x) => x.s === "Approved").length, pct = Math.round(ok / TASKS.length * 100);
-  $("#progress").innerHTML = `<div class="pl"><span><b>${pct}% approved</b> &middot; ${ok} of ${TASKS.length} tasks approved</span></div><div class="bar" role="progressbar" aria-label="Approved tasks" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><span style="width:${pct}%"></span></div><p class="pn">Progress reflects the approval status shown in my EdVyro dashboard, not the share of the internship completed.</p>`;
   $("#tasks").innerHTML = TASKS.map((x, i) => {
     const links = [];
     if ("repo" in x) links.push(x.repo ? `<a class="btn o sm" href="${x.repo}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> ${x.label}</a>` : `<span class="btn off sm">${x.label}: add in CONFIG</span>`);
@@ -541,6 +666,36 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#yr").textContent = new Date().getFullYear();
   render(); initNav(); initReveal(); initTyping(); initForm();
 });
+</script>
+<!-- CUSTOM CURSOR -->
+<style>
+.cx{position:fixed;left:0;top:0;border-radius:50%;pointer-events:none;z-index:3000;opacity:0}
+.cx.on{opacity:1}
+#cx-dot{width:6px;height:6px;margin:-3px;background:var(--ac)}
+#cx-ring{width:30px;height:30px;margin:-15px;border:1px solid var(--ac);box-shadow:0 0 10px rgba(var(--acr),.45);transition:width .15s,height .15s,margin .15s,border-color .15s}
+#cx-ring.link{width:40px;height:40px;margin:-20px;border-color:var(--ac2)}
+html.cx-on,html.cx-on a,html.cx-on button,html.cx-on summary,html.cx-on label{cursor:none}
+html.cx-on input,html.cx-on textarea{cursor:text}
+</style>
+<script>
+(() => {
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const make = (id) => {
+    const el = document.createElement("div");
+    el.id = id; el.className = "cx"; el.setAttribute("aria-hidden", "true");
+    return document.body.appendChild(el);
+  };
+  const ring = make("cx-ring"), dot = make("cx-dot"), root = document.documentElement;
+  const show = (on) => { ring.classList.toggle("on", on); dot.classList.toggle("on", on); root.classList.toggle("cx-on", on); };
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return show(false);
+    ring.style.translate = dot.style.translate = `${e.clientX}px ${e.clientY}px`;
+    show(!e.target.closest("input, textarea"));
+    ring.classList.toggle("link", !!e.target.closest("a, button, summary"));
+  });
+  root.addEventListener("mouseleave", () => show(false));
+  addEventListener("blur", () => show(false));
+})();
 </script>
 </body>
 </html>
